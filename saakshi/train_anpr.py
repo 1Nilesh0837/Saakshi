@@ -155,7 +155,8 @@ def train_and_export(
     data_yaml, split_summary = prepare_witvix_split(src_dir, split_dir)
     print("SPLIT_SUMMARY:", json.dumps(split_summary), flush=True)
 
-    from ultralytics import YOLO
+    # Installed in .venv_train (GPU training env), not in lightweight CPU .venv.
+    from ultralytics import YOLO  # pyrefly: ignore[missing-import]
 
     # Download base yolov8n.pt strictly into D:/Projects/Saakshi/models/
     model = YOLO(str(base_weight_path))
