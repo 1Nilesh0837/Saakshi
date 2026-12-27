@@ -4,8 +4,6 @@
 
 ### *"Don't trust a photo. Trust evidence that agrees with itself."*
 
-**Individual Project by Nilesh Sahoo**
-
 `Python 3.11` &nbsp;·&nbsp; `53 Tests Passed` &nbsp;·&nbsp; `YOLOv8n ONNX · 99.7% mAP@50` &nbsp;·&nbsp; `0 Schema Errors` &nbsp;·&nbsp; `PII Masked` &nbsp;·&nbsp; `Offline CPU`
 
 <br/>
