@@ -1,0 +1,18 @@
+# Core & testing (verified in .venv)
+pytest==8.3.5
+
+# Phase 3: Vision & OCR — RapidOCR ONNX Runtime (runs Apache-2.0 PP-OCRv4 mobile models fast on CPU)
+numpy==2.4.6
+pillow==13.0.0
+opencv-python==5.1.0.95
+onnxruntime==1.32.0
+rapidocr-onnxruntime==1.4.4
+
+# Phase 7: Mock RC Details API & HTTP client
+fastapi==0.168.5
+uvicorn==0.58.0
+httpx==0.29.0
+pydantic==2.14.4
+
+# Phase 8: Phone-friendly 3-step UI
+streamlit==1.69.0

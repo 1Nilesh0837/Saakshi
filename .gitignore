@@ -1,0 +1,38 @@
+# Local datasets, docs, generated artifacts & submissions (never commit or redistribute)
+data/
+docs/
+outputs/
+tools/build_ppt.py
+*.zip
+*.pptx
+*.mp4
+*.docx
+runs/
+True/
+
+# Secrets and local environments
+.env
+.venv/
+.venv_train/
+venv/
+
+# Model caches & stray weights (track only our trained plate detector weights)
+models/*
+*.pt
+*.onnx
+!models/yolo_plate.onnx
+!models/yolo_plate.pt
+*.pth
+*.safetensors
+.cache/
+
+# Python / tests
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
