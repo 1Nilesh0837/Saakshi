@@ -17,7 +17,13 @@ def configure_runtime_env(config: dict | None = None) -> dict[str, str]:
     paths = cfg["paths"]
     cache_root = Path(paths.get("cache_dir", "E:/Saakshi/cache"))
     tmp_root = Path(paths.get("tmp_dir", "E:/Saakshi/tmp"))
-    models_root = Path(paths.get("models_dir", "D:/Projects/Saakshi/models"))
+    models_root = Path(paths.get("models_dir", "models"))
+
+    # On Linux/cloud deployments where E:/ does not exist, leave OS temp/cache defaults untouched.
+    if str(cache_root).upper().startswith("E:") and not Path("E:/").is_dir():
+        return {}
+    if not models_root.is_absolute():
+        models_root = Path(__file__).resolve().parent.parent / models_root
 
     targets = {
         "TMP": str(tmp_root),
