@@ -7,7 +7,7 @@ data_dir = "E:/Saakshi/data"
 downloads_dir = "E:/Saakshi/downloads"
 cache_dir = "E:/Saakshi/cache"
 tmp_dir = "E:/Saakshi/tmp"
-models_dir = "D:/Projects/Saakshi/models"
+models_dir = "models"
 outputs_dir = "outputs"
 
 [plates]

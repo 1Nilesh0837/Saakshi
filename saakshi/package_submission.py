@@ -25,8 +25,9 @@ INCLUDE_FILES = [
     "docs/facts.md",
     "docs/ppt_content.md",
     "docs/video_script.md",
+    "outputs/Saakshi_Velocity_Trackers.pptx",
     "outputs/predictions.json",
-    "outputs/saakshi_demo.mp4",
+    "outputs/Saakshi.mp4",
     "models/yolo_plate.onnx",
 ]
 INCLUDE_DIRS = ["saakshi", "tests", "tools"]
@@ -41,6 +42,12 @@ def build_submission_zip(root: Path = ROOT, out_zip: Path = OUT_ZIP) -> dict:
         p = root / rel
         if p.is_file():
             files_to_add.append((p, rel.replace("\\", "/")))
+
+    # Include only synthetic UI screenshots in assets/ (verified zero PII, referenced by README.md).
+    assets_dir = root / "assets"
+    if assets_dir.is_dir():
+        for p in sorted(assets_dir.glob("Screenshot *.png")):
+            files_to_add.append((p, p.relative_to(root).as_posix()))
 
     for dname in INCLUDE_DIRS:
         dpath = root / dname
@@ -61,7 +68,9 @@ def build_submission_zip(root: Path = ROOT, out_zip: Path = OUT_ZIP) -> dict:
         ext = Path(arcname).suffix.lower()
         assert arcname != ".env" and not arcname.endswith("/.env"), f"Secret leaked: {arcname}"
         assert not (arc_parts & {"data", ".venv", ".venv_train", "venv"}), f"Forbidden dir leaked: {arcname}"
-        assert ext not in FORBIDDEN_EXTS, f"Forbidden extension leaked: {arcname}"
+        is_allowed_ui_shot = arcname.startswith("assets/Screenshot ") and ext == ".png"
+        if not is_allowed_ui_shot:
+            assert ext not in FORBIDDEN_EXTS, f"Forbidden extension leaked: {arcname}"
 
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:

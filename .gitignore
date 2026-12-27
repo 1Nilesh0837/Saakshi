@@ -6,6 +6,7 @@ tools/build_ppt.py
 *.zip
 *.pptx
 *.mp4
+!assets/Saakshi.mp4
 *.docx
 runs/
 True/

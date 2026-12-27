@@ -490,7 +490,9 @@ def read_plate_bgr(
 def read_plate_image(path: Path | str, ocr_fn: Callable[[np.ndarray], list[OcrLine]] | None = None) -> AnprResult:
     p = Path(path)
     cfg = load_config()
-    yolo_path = Path(cfg["paths"].get("models_dir", "D:/Projects/Saakshi/models")) / "yolo_plate.pt"
+    models_cfg = Path(cfg["paths"].get("models_dir", "models"))
+    models_dir = models_cfg if models_cfg.is_absolute() else (Path(__file__).resolve().parent.parent / models_cfg)
+    yolo_path = models_dir / "yolo_plate.pt"
     try:
         bgr = load_image_bgr(p)
     except Exception as exc:

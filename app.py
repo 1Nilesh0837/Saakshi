@@ -322,10 +322,9 @@ def _process_uploads(
             images_rgb["plate"] = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
             if warns:
                 tips["plate"] = quality_tips(warns)
-            res = read_plate_bgr(
-                bgr,
-                yolo_path=Path(load_config()["paths"].get("models_dir", "D:/Projects/Saakshi/models")) / "yolo_plate.pt",
-            )
+            models_cfg = Path(load_config()["paths"].get("models_dir", "models"))
+            models_dir = models_cfg if models_cfg.is_absolute() else (Path(__file__).resolve().parent / models_cfg)
+            res = read_plate_bgr(bgr, yolo_path=models_dir / "yolo_plate.pt")
             plate_color = res.color_scheme
             fields["plate"] = FieldReading(res.number, res.confidence, "plate_upload", res.bbox, res.raw_text)
         _update("plate", "done")
